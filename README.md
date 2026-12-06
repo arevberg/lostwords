@@ -1,39 +1,38 @@
-# LOST WORDS — nettstedet
+# LOST WORDS — The Art of Conversation
 
-En separat, ferdig statisk nettside for **lostwords.no**. Spillet er ikke endret.
+Kunsten å finne ordene.
 
-## Innhold
+Nettsted 2.0 for lostwords.no. Spillet er fortsatt Beta 0.6 for Windows.
 
-- Forside i spillets eksisterende farger, typografi og logo.
-- Fire originale karakterillustrasjoner og tre autentiske skjermbilder fra Beta 0.6.
-- Gratis Windows-nedlasting: den uendrede, kontrollerte `downloads/lostwords06.zip`.
-- Android merket «kommer snart», uten en falsk nedlastingslenke.
-- Frivillig støtte via https://ko-fi.com/lostwords.
-- Beta-informasjon, oppstartshjelp, spørsmål og svar og en kort personvernside.
-- Mobiltilpasning, tastaturnavigasjon og forstørring av skjermbilder. Nedlasting, innhold og vanlige bildelenker virker også uten JavaScript.
+## Før du publiserer
 
-Ingen bygging, pakkeinstallasjon, eksterne fonter, analyseverktøy eller betalte tjenester. Du kan åpne `index.html` direkte for en lokal forhåndsvisning.
+Ta vare på dagens versjon via Code → Download ZIP i [arevberg/lostwords](https://github.com/arevberg/lostwords). Noter gjerne siste commit. Behold repositoriet, Pages og domenet mens du oppdaterer.
 
-## Publisering på gratis GitHub Pages
+Ved kontroll 6. desember 2026 manglet både assets og downloads på main. Det ga 404 for alle de sju gamle bildene og spillet. De to mappene må med.
 
-Pakken er **klar for publisering**, men ingen GitHub-repositorium, DNS-poster eller HTTPS-sertifikater er opprettet eller endret her.
+## Oppdater i én omgang
 
-1. Opprett et **offentlig** repositorium på GitHub, for eksempel `lostwords-website`.
-2. Last opp innholdet i mappen `lostwords-website` til roten av repositoriet. `index.html`, `CNAME`, `assets` og `downloads` skal ligge direkte der, ikke i en ekstra undermappe. Ta med `.nojekyll` (en tom fil).
-3. Velg **Settings → Pages → Build and deployment → Deploy from a branch**, deretter `main` og `/(root)`. Lagre.
-4. Følg `DOMAIN_SETUP.md` for domenet. `CNAME` inneholder allerede `lostwords.no`.
-5. Når GitHub har publisert og DNS/sertifikat er klart, test forsiden og last ned ZIP-filen fra den faktiske offentlige siden.
+1. Pakk ut nettstedets ZIP på PC-en. La downloads/lostwords06.zip ligge pakket.
+2. Åpne roten av arevberg/lostwords på GitHub. Velg Add file → Upload files.
+3. Dra hele **innholdet** fra den utpakkede mappen inn i nettleseren, inkludert mappene assets og downloads. Ikke last opp den ytre ZIP-filen eller en ekstra overmappe. Behold eksisterende .nojekyll og CNAME hvis GitHub hopper over dem.
+4. Kontroller listen før du lagrer. Du skal se index.html, assets/sara.webp, assets/screenshots/handbok.jpg og downloads/lostwords06.zip på akkurat disse stiene. Hvis undermappene mangler, avbryt og bruk GitHub Desktop som beskrevet nedenfor.
+5. Lagre alle endringene samlet med Commit changes på main. Hvis GitHub foreslår en egen gren, opprett og slå sammen en pull request etter kontroll.
+6. Under Settings → Pages skal publiseringskilden fortsatt være main og /(root) ved grenpublisering. Behold lostwords.no som Custom domain. Følg byggingen under Actions.
 
-Ikke bytt ut nedlastingen med en lenke til en planlagt fil. Den medfølgende ZIP-filen må være med ved publisering. GitHub Free støtter Pages fra offentlige repositorier. Dokumentasjon kontrollert 5. desember 2026: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+Med GitHub Desktop kan du klone eksisterende repo, kopiere inn hele innholdet, godta erstatning av like filer, kontrollere Changes og velge Commit to main → Push origin. Behold .git. Eldre ASSETS.md, DOMAIN_SETUP.md, TEST_REPORT.md og TEST-RESULTS.txt gjelder den gamle nettsiden og kan arkiveres utenfor publiseringsmappen.
 
-## Oppdatering senere
+## Domenet og HTTPS
 
-Legg en ferdig testet spillutgave i `downloads/`, og oppdater de to nedlastingslenkene, versjonsnummer og filstørrelse i `index.html` samtidig. Behold gjerne gamle utgivelser hvis de allerede er lenket til andre steder. Oppdater kontrollsummen i testen når en ny spillversjon bevisst tas i bruk.
+Ved kontrollen svarte GitHub Pages på HTTP, men HTTPS-sertifikatet bestod ikke navnekontrollen. Offentlig DNS hadde én feil A-post. Kontroller dagens verdier før endring.
 
-Farger og layout ligger i `style.css`. `site.js` legger kun til forstørring av bilder. Personvern ligger i `personvern.html`. `404.html` sender besøkende tilbake til det tiltenkte domenet; lenken er ikke en påstand om at domenet allerede er satt opp.
+* Hos domeneleverandøren endrer du bare den feilaktige A-posten for @ fra 185.199.208.153 til **185.199.108.153** hvis den fortsatt finnes.
+* De fire riktige adressene er 185.199.108.153, 185.199.109.153, 185.199.110.153 og 185.199.111.153.
+* Behold www som CNAME til arevberg.github.io. Behold filen CNAME med lostwords.no. La e-postposter stå urørt.
+* Vent på godkjent DNS-kontroll og sertifikat under Settings → Pages. Slå på Enforce HTTPS når valget er tilgjengelig. Ikke gå forbi sertifikatvarsler. Ved vedvarende feil, følg [GitHubs domeneveiledning](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
-## Tester
+## Kontroller etter publisering
 
-Utviklere med Python 3 kan kjøre `python3 tests/check_site.py`. Dette trengs ikke for å åpne, spille eller drifte nettsiden. JavaScript kan syntakskontrolleres med `node --check site.js` når Node finnes. Ingen avhengigheter må installeres.
+Åpne https://lostwords.no/ og https://www.lostwords.no/ i et privat vindu. Begge skal nå samme side uten advarsler. Test mobilmenyen, alle tolv portretter, et forstørret skjermbilde og nedlastingen. Sjekk også en ukjent sti og lenken hjem. Ved feil kan du tilbakeføre publiseringsendringen i Git og publisere på nytt uten å fjerne domenet.
 
-Se `TEST_REPORT.md` for utførte kontroller og avgrensninger. `ASSETS.md` dokumenterer bildenes opprinnelse. Tidligere spillfiler og THE BOX er ikke endret.
+Spillere som oppgraderer bør eksportere sikkerhetskopi fra det gamle spillet først og beholde den gamle mappen til fremgangen er bekreftet.
+
