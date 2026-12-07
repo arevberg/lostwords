@@ -1,38 +1,28 @@
-# LOST WORDS — The Art of Conversation
+# LOST WORDS — Website 2.1
 
-Kunsten å finne ordene.
+Deployment-ready static website. **Nothing has been published by this update.**
 
-Nettsted 2.0 for lostwords.no. Spillet er fortsatt Beta 0.6 for Windows.
+Norwegian pages are at the root; English pages are in `en/`. Each has localized content, metadata and reciprocal language links. The cinematic homepage, 19 original visual assets (including three authentic Norwegian Beta 0.6 screenshots), character gallery and mobile navigation are preserved. Community 1.0 adds a development log, suggestions, voluntary beta feedback and future plans. Email goes to the owner-supplied **community@lostwords.no** only through the visitor's email app.
 
-## Før du publiserer
+The same `downloads/lostwords07.zip` is linked from both languages. `downloads/lostwords07.sha256` records its checksum. No server, build process, tracking, ads, account or paid service is needed. JavaScript enhances mobile navigation and screenshots and remembers the website language. Main content remains readable without JavaScript. Diagnostic logs are never uploaded by this website.
 
-Ta vare på dagens versjon via Code → Download ZIP i [arevberg/lostwords](https://github.com/arevberg/lostwords). Noter gjerne siste commit. Behold repositoriet, Pages og domenet mens du oppdaterer.
+## Publish when you choose
 
-Ved kontroll 6. desember 2026 manglet både assets og downloads på main. Det ga 404 for alle de sju gamle bildene og spillet. De to mappene må med.
+1. Keep the current Website 2.0 commit and download ZIP as rollback versions. The upgrade was based on `arevberg/lostwords` commit `882f1d589e3c4f111d5a4d4a3dd670e833daccf5`.
+2. Extract this ZIP. Copy the **contents** of `lostwords-website` into your existing repository's publishing folder, alongside its `index.html`. Do not upload only the ZIP or nest the website one directory too deep. Keep `.nojekyll`, `CNAME`, `en/`, `assets/` and `downloads/` together.
+3. Review and commit the changes. A push to a configured publishing branch may publish immediately; do it only when you are ready. No push was performed here.
+4. In **Settings → Pages**, keep your existing publication method. For plain branch publishing, use **Deploy from a branch**, your chosen branch, and the folder containing `index.html` (`/(root)` if copied to the repository root).
+5. Keep the custom domain **lostwords.no** and existing DNS. Enable **Enforce HTTPS** when available. Do not change email/MX records for this update.
+6. After publication, check Norwegian and English navigation, mobile menu, image enlargement, the Windows ZIP download, Ko-fi and the Community email links. No test email or donation is required.
 
-## Oppdater i én omgang
+Official GitHub instructions, checked 6 December 2026:
+- https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+- https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https
 
-1. Pakk ut nettstedets ZIP på PC-en. La downloads/lostwords06.zip ligge pakket.
-2. Åpne roten av arevberg/lostwords på GitHub. Velg Add file → Upload files.
-3. Dra hele **innholdet** fra den utpakkede mappen inn i nettleseren, inkludert mappene assets og downloads. Ikke last opp den ytre ZIP-filen eller en ekstra overmappe. Behold eksisterende .nojekyll og CNAME hvis GitHub hopper over dem.
-4. Kontroller listen før du lagrer. Du skal se index.html, assets/sara.webp, assets/screenshots/handbok.jpg og downloads/lostwords06.zip på akkurat disse stiene. Hvis undermappene mangler, avbryt og bruk GitHub Desktop som beskrevet nedenfor.
-5. Lagre alle endringene samlet med Commit changes på main. Hvis GitHub foreslår en egen gren, opprett og slå sammen en pull request etter kontroll.
-6. Under Settings → Pages skal publiseringskilden fortsatt være main og /(root) ved grenpublisering. Behold lostwords.no som Custom domain. Følg byggingen under Actions.
+## Norsk kortversjon
 
-Med GitHub Desktop kan du klone eksisterende repo, kopiere inn hele innholdet, godta erstatning av like filer, kontrollere Changes og velge Commit to main → Push origin. Behold .git. Eldre ASSETS.md, DOMAIN_SETUP.md, TEST_REPORT.md og TEST-RESULTS.txt gjelder den gamle nettsiden og kan arkiveres utenfor publiseringsmappen.
+Pakk ut ZIP-filen og kopier **innholdet** i `lostwords-website` til den eksisterende publiseringsmappen i GitHub-repositoriet. Behold `CNAME`, `.nojekyll`, `en`, `assets` og `downloads`. Ta vare på Website 2.0 først. Gjennomgå endringene før du legger dem inn i publiseringsgrenen; en slik innsending kan publisere automatisk. Domenet og e-postoppsettet skal ikke endres. Ingen publisering er gjort i denne leveransen.
 
-## Domenet og HTTPS
+## Test
 
-Ved kontrollen svarte GitHub Pages på HTTP, men HTTPS-sertifikatet bestod ikke navnekontrollen. Offentlig DNS hadde én feil A-post. Kontroller dagens verdier før endring.
-
-* Hos domeneleverandøren endrer du bare den feilaktige A-posten for @ fra 185.199.208.153 til **185.199.108.153** hvis den fortsatt finnes.
-* De fire riktige adressene er 185.199.108.153, 185.199.109.153, 185.199.110.153 og 185.199.111.153.
-* Behold www som CNAME til arevberg.github.io. Behold filen CNAME med lostwords.no. La e-postposter stå urørt.
-* Vent på godkjent DNS-kontroll og sertifikat under Settings → Pages. Slå på Enforce HTTPS når valget er tilgjengelig. Ikke gå forbi sertifikatvarsler. Ved vedvarende feil, følg [GitHubs domeneveiledning](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
-
-## Kontroller etter publisering
-
-Åpne https://lostwords.no/ og https://www.lostwords.no/ i et privat vindu. Begge skal nå samme side uten advarsler. Test mobilmenyen, alle tolv portretter, et forstørret skjermbilde og nedlastingen. Sjekk også en ukjent sti og lenken hjem. Ved feil kan du tilbakeføre publiseringsendringen i Git og publisere på nytt uten å fjerne domenet.
-
-Spillere som oppgraderer bør eksportere sikkerhetskopi fra det gamle spillet først og beholde den gamle mappen til fremgangen er bekreftet.
-
+With Node.js installed for development: `node --test tests/*.test.cjs`. No npm install is needed. Players and website visitors need none of these tools. See `TEST_REPORT.md` for actual results and limits.

@@ -83,3 +83,6 @@ footer .bar{font-size:11px;min-height:48px;gap:4px}
 @media(min-width:521px) and (max-width:760px){picture img{object-position:50% 19%}.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:355px){footer .bar{justify-content:center}footer span{display:none}.btn{padding-inline:14px}}
 
+
+/* Website 2.1: retain cinematic layout, add a compact language switch and community. */
+.language-switch{display:flex;gap:10px;align-items:center;font-size:13px;white-space:nowrap}.language-switch a{padding:0 6px;border:0;min-height:44px}.language-switch a[aria-current]{color:var(--gold);text-decoration:underline}.community-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px}.community-grid h2{margin-top:0}.small{font-size:14px}.community-grid section{border-top:1px solid var(--line);padding-top:24px}nav{gap:clamp(8px,1.25vw,20px)}nav>a:last-of-type{border:0;padding:0}.language-switch a:last-child{border:0;padding:0 6px}@media(max-width:1200px){.bar{flex-wrap:wrap}nav{flex-wrap:wrap;justify-content:center}}@media(max-width:1040px){nav{justify-content:flex-start}.language-switch{justify-content:flex-start}.language-switch a{border:0!important}}@media(max-width:760px){.community-grid{grid-template-columns:1fr;gap:30px}}

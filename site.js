@@ -4,7 +4,7 @@ const nav=document.querySelector('#nav');
 const opened=()=>menu.getAttribute('aria-expanded')==='true';
 function toggle(open){
   menu.setAttribute('aria-expanded',String(open));
-  menu.firstChild.data=open?'Lukk ':'Meny ';
+  menu.firstChild.data=document.documentElement.lang==='en'?(open?'Close ':'Menu '):(open?'Lukk ':'Meny ');
 }
 menu.hidden=false;
 menu.onclick=()=>toggle(!opened());
@@ -30,3 +30,7 @@ if(dialog?.showModal){
     if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();
   };
 }
+
+for(const link of document.querySelectorAll('[data-language]'))link.addEventListener('click',()=>{try{localStorage.setItem('lostwords.website.language',link.dataset.language)}catch(_){}});
+
+try { const preferred=localStorage.getItem('lostwords.website.language'); const isEnglish=document.documentElement.lang==='en'; if(document.body.classList.contains('home') && preferred==='en' && !isEnglish)location.replace('en/index.html'); else if(document.body.classList.contains('home') && preferred==='nb' && isEnglish)location.replace('../index.html'); } catch (_) {}

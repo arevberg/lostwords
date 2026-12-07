@@ -1,13 +1,16 @@
-test_01_all_local_links_assets_and_anchors_exist (__main__.Website.test_01_all_local_links_assets_and_anchors_exist) ... ok
-test_02_download_is_exact_original_game (__main__.Website.test_02_download_is_exact_original_game) ... ok
-test_03_primary_downloads_and_disabled_android (__main__.Website.test_03_primary_downloads_and_disabled_android) ... ok
-test_04_no_external_runtime_tracking_or_dependencies (__main__.Website.test_04_no_external_runtime_tracking_or_dependencies) ... ok
-test_05_support_is_correct_safe_external_link (__main__.Website.test_05_support_is_correct_safe_external_link) ... ok
-test_06_screenshots_and_images_are_real_local_files (__main__.Website.test_06_screenshots_and_images_are_real_local_files) ... ok
-test_07_norwegian_semantics_accessibility_and_fallback (__main__.Website.test_07_norwegian_semantics_accessibility_and_fallback) ... ok
-test_08_domain_and_sitemap_ready (__main__.Website.test_08_domain_and_sitemap_ready) ... ok
-
-----------------------------------------------------------------------
-Ran 8 tests in 0.030s
-
-OK
+✔ all 18 localized pages have valid local navigation, resources and anchors (13.733983ms)
+✔ both languages use one intact Windows 0.7 package containing the full local runtime and thirteen images (176.042589ms)
+✔ every original website illustration and screenshot is preserved byte for byte (1.713711ms)
+✔ English and Norwegian pages have separate metadata, canonical URLs, language links and one main heading (1.114796ms)
+✔ no remote runtime dependencies, tracking, embedded payment content, API or upload endpoint (4.206115ms)
+✔ Ko-fi is voluntary and opens externally, and Android has no fake download (0.364801ms)
+✔ community uses only owner-approved email, all four sections and explicit manual attachment instructions (0.395909ms)
+✔ GitHub Pages domain and HTTPS configuration are retained without publishing credentials (0.46949ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 324.781943
